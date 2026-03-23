@@ -1,0 +1,22 @@
+<launch>
+  <arg name="port" default="/dev/ttyUSB0" description="Serial port device that the device is connected"/>
+
+  <arg name="baudrate" default="38400" description="Device baudrate">
+    <!-- These possible values are defined on the device side -->
+    <choice value="38400"/>
+    <choice value="19200"/>
+    <choice value="9600"/>
+    <choice value="4800"/>
+    <choice value="2400"/>
+    <choice value="1200"/>
+  </arg>
+
+  <arg name="frame_id" default="hd2102_link" description="frame ID to be written in the header"/>
+
+  <node pkg="hd2102_driver" exec="hd2102_node" name="hd2102_node">
+    <param name="port" value="$(var port)"/>
+    <param name="baudrate" value="$(var baudrate)"/>
+    <param name="frame_id" value="$(var frame_id)"/>
+  </node>
+
+</launch>
